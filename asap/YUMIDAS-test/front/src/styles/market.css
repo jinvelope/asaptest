@@ -1,0 +1,92 @@
+:root{
+  --panel:#ffffff;
+  --ink:#111827;
+  --ink-2:#6b7280;
+  --line:#e5e7eb;
+  --accent:#ff6a00;
+  --green:#16a34a;
+}
+
+.page-wrap{max-width:1100px;margin:0 auto;padding:24px}
+
+/* 공통 버튼 */
+.btn{appearance:none;border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:10px;cursor:pointer}
+.btn:hover{background:#f4f4f5}
+.btn-dark{background:#111;color:#fff;border-color:#111}
+.btn-dark:hover{opacity:.9}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{opacity:.95}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.full{display:block;width:100%;text-align:center}
+
+/* 검색바 */
+.mk-searchbar{display:flex;gap:8px;align-items:center;margin:0 0 14px 0}
+.mk-input,.mk-select{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mk-input{flex:1}
+
+/* 카드 그리드 */
+.mk-grid{display:grid;grid-template-columns:repeat(1,minmax(0,1fr));gap:16px}
+@media(min-width:700px){.mk-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.mk-grid{grid-template-columns:repeat(3,1fr)}}
+
+.mk-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.mk-thumb{display:block;aspect-ratio:4/3;background:#f1f5f9}
+.mk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.imgph{width:100%;height:100%;background:linear-gradient(135deg,#eee,#ddd)}
+.imgph.large{width:280px;height:210px;border-radius:12px}
+
+.mk-card-body{padding:12px;display:flex;flex-direction:column;gap:8px}
+.mk-card-head{display:flex;align-items:center;justify-content:space-between}
+.mk-title{font-weight:700}
+.mk-price{font-weight:800}
+.mk-price .unit{color:#666;font-weight:600}
+.mk-bullets{list-style:none;margin:6px 0 0;padding:0;color:var(--ink-2);font-size:14px}
+.mk-bullets li{margin:2px 0}
+
+.mk-pager{display:flex;gap:10px;align-items:center;justify-content:center;margin:18px 0}
+
+/* 등록 페이지 */
+.mk-create{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+@media(max-width:800px){.mk-create{grid-template-columns:1fr}}
+.mk-upload .preview{margin-bottom:10px}
+.mk-upload input[type=file]{display:block}
+.mk-formcol label{display:block;margin-bottom:10px}
+.mk-formcol label span{display:block;font-size:13px;color:#666;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:center}
+.row.two{gap:16px}
+.row .won{display:inline-flex;align-items:center;justify-content:center;width:34px;height:40px;background:#f3f4f6;border:1px solid var(--line);border-radius:10px}
+.mk-create input,.mk-create textarea,.mk-create select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mk-create textarea{resize:vertical}
+.mk-create .full{grid-column:1/-1}
+.actions-row{grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end}
+
+/* 상세 + 채팅 */
+.mk-detail-top{display:grid;grid-template-columns:1fr 1.2fr;gap:20px}
+@media(max-width:900px){.mk-detail-top{grid-template-columns:1fr}}
+.bigimg{background:#f1f5f9;border-radius:12px;overflow:hidden}
+.bigimg img{width:100%;height:100%;object-fit:cover;display:block}
+.mk-detail-right h1{margin:.2rem 0}
+.price-big{font-size:28px;font-weight:900;margin:6px 0}
+.price-big span{font-size:16px;color:#666;font-weight:600}
+.desc{white-space:pre-wrap;color:#374151}
+.row.gap{gap:10px;margin-top:8px}
+
+/* 채팅 */
+.chatbox{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.chat-head{padding:10px 14px;border-bottom:1px solid var(--line);font-weight:700;background:#fafafa}
+.messages{max-height:320px;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.bubble{max-width:70%;padding:10px 12px;border-radius:12px;background:#f3f4f6}
+.bubble .ts{font-size:11px;color:#6b7280;margin-top:4px}
+.bubble.seller{align-self:flex-start;background:#eef2ff}
+.bubble.buyer{align-self:flex-end;background:#dcfce7}
+.send{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.send input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px}
+
+/* 상단 툴바 (글쓰기 + MY PAGE + 검색) */
+.mk-toolbar{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap}
+.mk-group{display:flex;gap:8px;align-items:center}
+@media(max-width:720px){
+  .mk-toolbar{flex-direction:column;align-items:stretch}
+  .mk-group{order:2}
+  .mk-searchbar{order:1}
+}

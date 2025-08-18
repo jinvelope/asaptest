@@ -1,0 +1,14 @@
+.navbar { position: sticky; top: 0; background:#fff; border-bottom:1px solid var(--border); z-index:10; }
+.navbar-inner { display:grid; grid-template-columns: 1fr auto auto; align-items:center; gap:16px; height:64px; }
+.brand { font-weight:800; font-size:22px; cursor:pointer; }
+.navbar-nav { display:flex; gap:28px; justify-self:center; }
+.navbar-link { font-size:14px; color:#333; }
+.btn-link { background:transparent; border:none; cursor:pointer; padding:0; font:inherit; color:inherit; }
+.auth-buttons { display:flex; gap:10px; justify-self:end; }
+.btn-login, .btn-signup, .btn-ghost, .btn-logout {
+  padding:8px 14px; border-radius:8px; font-weight:600; line-height:1; border:1px solid transparent; cursor:pointer;
+}
+.btn-login { background:#111; color:#fff; }
+.btn-signup { background:#fff; color:#111; border-color:var(--border); }
+.btn-ghost { background:#fff; color:#111; border-color:var(--border); }
+.btn-logout { background:#ef4444; color:#fff; }

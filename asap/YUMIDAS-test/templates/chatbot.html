@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>스마트팜 챗봇</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      padding: 30px;
+    }
+    nav {
+      background-color: #2c3e50;
+      padding: 10px 20px;
+      margin-bottom: 30px;
+      border-radius: 8px;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+    }
+    nav li {
+      margin-right: 20px;
+    }
+    nav a {
+      color: #ecf0f1;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    #question {
+      width: 60%;
+      padding: 10px;
+      font-size: 1.1em;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.1em;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+    #answer {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ 네비게이션 바 -->
+  <nav>
+    <ul>
+      <li><a href="/">🌱 센서 대시보드</a></li>
+      <li><a href="/chatbot">🤖 스마트팜 챗봇</a></li>
+    </ul>
+  </nav>
+
+  <h1>🤖 스마트팜 AI 챗봇</h1>
+
+  <input type="text" id="question" placeholder="예: 상추가 잘 자라는 온도는?" />
+  <button onclick="sendQuestion()">전송</button>
+
+  <div id="answer"></div>
+
+  <script>
+    async function sendQuestion() {
+      const q = document.getElementById("question").value.trim();
+      if (!q) return;
+
+      const res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question: q })
+      });
+
+      const data = await res.json();
+      document.getElementById("answer").innerText = data.answer || data.error;
+    }
+
+    // ✅ Enter 키 입력 시도 전송
+    document.getElementById("question").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();  // 폼 제출 방지
+        sendQuestion();
+      }
+    });
+  </script>
+
+</body>
+</html>

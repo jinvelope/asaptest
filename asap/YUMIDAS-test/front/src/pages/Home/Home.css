@@ -1,0 +1,184 @@
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --brand: #111111;
+  --card-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--text); }
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.home-wrap { padding: 32px 0 64px; }
+
+/* Header */
+.home-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto; /* brand | nav | auth */
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: 0.5px;
+  color: var(--brand);
+}
+
+.nav {
+  display: flex;
+  gap: 28px;
+  justify-self: center;
+}
+
+.nav-link { font-size: 14px; color: #333; }
+.nav-link:hover { opacity: 0.8; }
+
+/* auth buttons */
+.auth-buttons {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-login,
+.btn-signup {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid transparent;
+  transition: transform .12s ease, box-shadow .12s ease, background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+
+.btn-login {
+  background: #111;
+  color: #fff;
+}
+.btn-login:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+.btn-login:active { transform: translateY(0); }
+
+/* outline 스타일의 Sign Up */
+.btn-signup {
+  background: #fff;
+  color: #111;
+  border-color: var(--border);
+}
+.btn-signup:hover {
+  border-color: #cbd5e1;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+.btn-signup:active { transform: translateY(0); }
+
+/* 키보드 포커스 접근성 */
+.btn-login:focus-visible,
+.btn-signup:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 28px;
+  align-items: center;
+  margin: 8px 0 24px;
+}
+
+.hero-title {
+  font-size: 44px;
+  line-height: 1.1;
+  margin: 0 0 8px;
+  letter-spacing: -0.5px;
+}
+.hero-sub {
+  display: block;
+  font-size: 18px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.hero-image {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Features */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-top: 28px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border);
+  padding: 22px 18px;
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+}
+
+.card-icon {
+  color: #223344;
+  margin-bottom: 10px;
+}
+
+.card-title {
+  font-size: 15px;
+  font-weight: 800;
+  margin: 4px 0 8px;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-image { height: 220px; }
+  .features { grid-template-columns: 1fr; }
+
+  /* 메뉴는 숨기고 버튼만 오른쪽 유지 */
+  .nav { display: none; }
+  .home-header { grid-template-columns: 1fr auto; } /* brand | auth */
+}
+
+/* 애니메이션 최소화 환경 고려 */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .btn-login,
+  .btn-signup {
+    transition: none;
+  }
+}
