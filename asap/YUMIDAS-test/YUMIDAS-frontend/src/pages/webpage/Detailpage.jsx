@@ -1,0 +1,376 @@
+import './Detailpage.css';
+import Header from '../../components/webpage/Header';
+import React, { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+
+const Detailpage = () => {
+  let { id } = useParams();
+  const navigate = useNavigate();
+  const [product, setProduct] = useState(null);
+  const [isWished, setIsWished] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  // ❌ API 연동시 삭제
+  useEffect(() => {
+    const onStorage = () => setIsLoggedIn(localStorage.getItem("auth") === "1");
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
+//상품 디테일 페이지 api 
+  const getDetailpage = async () => {
+    try {
+      /*
+      // api 변경
+      const res = await fetch(`http://localhost:5000/api/detail/${id}`);
+      
+      if (!res.ok) {
+        console.log('디테일 페이지 api 연결 실패');
+      }
+      const data = await res.json();
+
+      if (data.success) {
+        setProduct(data.data);
+      } else {
+        console.error('상품을 찾을 수 없습니다:', data.error);
+        setProduct(null);
+      }
+        //데이터 구조 
+        {
+      id: 0,
+      title: "맛있는 가지 팝니다",
+      product_title: "가지",
+      price: 400,
+      images: [
+        "/images/sample-product.jpg",
+        "/images/sample-product2.jpg"
+      ],
+      description: " 농약 없이 키운 유기농 가지로, 직접 농장에서 재배하여 신선도가 뛰어납니다. 요리에 활용하시면 부드러운 식감과 깊은 맛을 느끼실 수 있습니다.",
+      isNew: true,
+      seller: {
+        id: 123,
+        nickname: "농부김씨"
+      },
+      status: "판매중"
+    }
+      */  
+
+      // ❌ API 연동시 삭제 주석처리된 상태에서도 동작: 로컬 저장 상품 사용
+      let foundProduct = null;
+
+      // ❌ API 연동시 삭제 Sellingpost에서 등록된 상품인지 확인 
+      const sellingProducts = JSON.parse(localStorage.getItem("sellingProducts") || "[]");
+      const sellingProduct = sellingProducts.find(item => item.id === parseInt(id));
+      
+      if (sellingProduct) {
+        foundProduct = {
+          ...sellingProduct,
+          // (원본 로직 유지)
+          product_title: sellingProduct.product_name,
+          images: sellingProduct.images > 0 ? ["/images/sample-product.jpg"] : [],
+          seller: {
+            id: Date.now(),
+            nickname: sellingProduct.sellerNickname || '판매자'
+          }
+        };
+      }
+      setProduct(foundProduct || null);
+    } catch (error) {
+      console.log("상품 상세 정보 API 호출 실패");
+      
+      // ❌ API 연동 시 삭제 에러 시에도 로컬 저장 상품 확인 
+      let foundProduct = null;
+
+      const sellingProducts = JSON.parse(localStorage.getItem("sellingProducts") || "[]");
+      const sellingProduct = sellingProducts.find(item => item.id === parseInt(id));
+      
+      if (sellingProduct) {
+        foundProduct = {
+          ...sellingProduct,
+          // (원본 로직 유지)
+          product_title: sellingProduct.product_name,
+          images: sellingProduct.images > 0 ? ["/images/sample-product.jpg"] : [],
+          seller: {
+            id: Date.now(),
+            nickname: sellingProduct.sellerNickname || '판매자',
+            profile_img: "/images/default-profile.jpg"
+          }
+        };
+      }
+      
+      setProduct(foundProduct || null);
+    }
+  }
+//찜 상태  api
+  const loadWishStatus = () => {
+    /*
+    if (!isLoggedIn || !product) return;
+    
+    try {
+      const res = await fetch('http://localhost:5000/api/user/wishlist/${id}', {
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      const data = await res.json();
+      setIsWished(data.isWished || false);
+
+      if (!res.ok) {
+        console.log('찜 상태 확인 실패');
+      }
+    } catch (error) {
+      console.log('찜 상태 확인 실패');
+      setIsWished(false);
+    }
+  };
+    */
+
+    // ❌ API 연동 시 삭제: localStorage 기반 찜 상태 확인
+    const wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+    setIsWished(wishlist.some(item => item.id === parseInt(id)));
+  };
+
+  const handleChatClick = () => {
+    if (!isLoggedIn) {
+      alert("로그인이 필요한 서비스입니다.");
+      navigate("/login");
+      return;
+    } 
+      const payload = {
+    id: product?.id ?? parseInt(id, 10),
+    title: product?.title || product?.product_title || "상품명",
+    price: product?.price ?? 0,
+    image: product?.image || product?.images?.[0] || "/images/sample-product.jpg",
+    description: product?.description || "",
+  };
+navigate("/chat", { state: { product: payload } });
+  };
+
+  const handleWishClick = async () => {
+    if (!isLoggedIn) {
+      alert("로그인이 필요한 서비스입니다.");
+      navigate("/login");
+      return;
+    }
+
+    try {
+      if (isWished) {
+        // 찜 해제 api
+        /*
+        // api 수정
+        const res = await fetch(`http://localhost:5000/api/user/wishlist/${product.id}`,{
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });  
+        if (!res.ok) {
+          console.log('찜해제 api 가져오기 실패');
+        }
+        
+        setIsWished(false);
+        console.log('찜이 해제되었습니다.');
+        */
+
+        // ❌ API 연동 시 삭제: 찜 해제 더미 데이터 처리
+        let wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+        wishlist = wishlist.filter(item => item.id !== product.id);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        setIsWished(false);
+        
+        console.log('찜이 해제되었습니다.');
+
+      } else {
+        /*찜하기
+        // api 수정
+        const wishData = {
+          productId: product.id,
+          title: product.title//제목,
+          price: product.price,
+          image: product.images?.[0] ,
+          sellerNickname: product.seller?.nickname 
+        };
+
+        const res = await fetch('http://localhost:5000/api/user/wishlist', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(wishData)
+        });
+        
+        if (!res.ok) {
+          throw new Error('찜하기 데이터 api 연결 실패');
+        }
+        
+        setIsWished(true);
+        console.log('찜이 추가되었습니다.');
+        */
+
+        // ❌ API 연동 시 삭제: 찜하기 더미 데이터 처리
+        let wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+        wishlist.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.images?.[0] || '',
+          sellerNickname: product.seller?.nickname || ''
+        });
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        setIsWished(true);
+        
+        console.log('찜이 추가되었습니다.');
+      }
+
+    } catch (error) {
+      console.log("찜하기 API 호출 실패");
+      
+      // ❌ API 연동 시 삭제: 에러 시 더미 데이터로 처리
+      if (isWished) {
+        let wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+        wishlist = wishlist.filter(item => item.id !== product.id);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        setIsWished(false);
+      } else {
+        let wishlist = JSON.parse(localStorage.getItem("wishlist") || "[]");
+        wishlist.push({
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.images?.[0] || '',
+          sellerNickname: product.seller?.nickname || ''
+        });
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        setIsWished(true);
+      }
+    }
+  };
+
+  useEffect(() => {
+    getDetailpage();
+  }, [id]);
+
+  useEffect(() => {
+    if (isLoggedIn && product) {
+      loadWishStatus();
+    }
+  }, [isLoggedIn, product, id]);
+
+  // 여러장의 이미지를 위한 이미지 배열화
+  const imageList = product?.images?.length > 0
+    ? product.images
+    : ["/images/sample-product.jpg"];
+
+  return (
+    <div className="detailpage">
+      <div className="container">
+        <Header/>
+        <div className="main-grid">
+          <section className="detail-left">
+            <div className="image-slider">
+              <img
+                src={imageList[0]}
+                alt={product?.product_title || "상품"}
+                onError={(e) => {
+                  e.target.src = "/images/sample-product.jpg";
+                }}
+              />
+              <button className="slider-arrow left">{'<'}</button>
+              <button className="slider-arrow right">{'>'}</button>
+              <div className="slider-indicator">
+                {imageList.map((_, index) => (
+                  <span
+                    key={index}
+                    className={index === 0 ? 'active' : ''}
+                  ></span>
+                ))}
+              </div>
+            </div>
+          </section>
+          <section className="detail-right">
+            <div className="category-badge">
+              {product?.isNew ? '신상' : '일반'}
+            </div>
+            <div className="product-title-main">
+              {product?.title || '제목'}
+            </div>
+            <div className="product-row">
+              <div className="product-title">
+                {product?.product_title || '상품명'}
+              </div>
+              <div className="product-price">
+                {product?.price ? `${product.price.toLocaleString()}포인트` : '가격'}
+              </div>
+            </div>
+            <div className="product-desc-label">상품 설명</div>
+            <div className="product-desc">
+              {product?.description || '상품에 대한 설명이 없습니다.'}
+            </div>
+            <button 
+              className="chat-btn" 
+              onClick={handleChatClick}
+              title={!isLoggedIn ? "로그인이 필요한 서비스입니다." : ""}
+            >
+              채팅 보내기
+            </button>
+            <div className="product-actions">
+              <button 
+                className={`wish-btn ${isWished ? 'wished' : ''}`}
+                onClick={handleWishClick}
+                title={!isLoggedIn ? "로그인이 필요한 서비스입니다." : ""}
+              >
+                {isWished ? (
+                  <>❤️ 상품 찜하기</>
+                ) : (
+                  <>♡ 상품 찜하기</>
+                )}
+              </button>
+            </div>
+          </section>
+        </div>
+        <div className="detail-bottom-grid">
+          <section className="bottom-left">
+            <div className="bottom-title">상품 설명</div>
+            <div className="bottom-divider"></div>
+            <div className="bottom-desc-box">
+              {product?.description || '상품에 대한 설명이 없습니다.'}
+            </div>
+          </section>
+          <section className="bottom-right">
+            <div className="bottom-title">판매자 정보</div>
+            <div className="bottom-divider"></div>
+            <div className="seller-profile">
+              <div className="seller-info">
+                <div className="seller-name">
+                  {product?.seller?.nickname || '판매자 닉네임'}
+                </div>
+              </div>
+            </div>
+            <button 
+              className="chat-btn bottom"
+              onClick={handleChatClick}
+              title={!isLoggedIn ? "로그인이 필요한 서비스입니다." : ""}
+            >
+              채팅 보내기
+            </button>
+            <button 
+              className={`wish-btn bottom ${isWished ? 'wished' : ''}`}
+              onClick={handleWishClick}
+              title={!isLoggedIn ? "로그인이 필요한 서비스입니다." : ""}
+            >
+              {isWished ? (
+                <>❤️ 상품 찜하기</>
+              ) : (
+                <>♡ 상품 찜하기</>
+              )}
+            </button>
+          </section>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Detailpage;
+
+
+

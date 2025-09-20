@@ -12,7 +12,6 @@ export default function MarketList(){
   const [logged, setLogged] = useState(false);
 
   useEffect(()=> {
-    // 로그인 여부 확인 (세션 쿠키 필요)
     fetch(`http://localhost:5000/api/check`, { credentials:'include' })
       .then(r => r.ok ? r.json() : { loggedIn:false })
       .then(d => setLogged(!!d.loggedIn))

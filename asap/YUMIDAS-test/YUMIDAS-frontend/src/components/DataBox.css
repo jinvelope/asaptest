@@ -1,9 +1,8 @@
 .dataBox {
-  width:610px;
-  min-width: 320px;
+  width:100%;
+  min-width: 0;
   max-width: 100%;
   height: 610px;
-
   min-height: 160px;
   border-radius: 0;
   background: #FFFFFF;
@@ -11,9 +10,8 @@
   box-shadow: 0;
   display: flex;
   flex-direction: column;
-  margin-left: -10px;
-  margin-right: auto;
-  margin-top: 37px;
+  margin: 15px 16px 0 16px;
+  box-sizing: border-box;
 }
 .graph {
   flex: 1;
@@ -31,6 +29,9 @@
   width: 100%;
   justify-items: center;
   align-items: center;
+  margin: 20px auto;
+  padding:0 20px;
+  box-sizing: border-box; 
 }
 
 .dataTitleBox {
@@ -62,7 +63,7 @@
   border-radius: 5px;
   height: 50px;
   flex: 1 1 0;
-  min-width: 0;
+  min-width: 30px;
   margin: 0;
 }
 
@@ -74,7 +75,7 @@
   font-size: 24px;
   font-weight: 700;
   border-radius: 0;
-  min-width: 80px;
+  min-width: 50px;
   display: flex;
   align-items: center;
 }
@@ -96,7 +97,7 @@
   background: #fff;
   border-radius: 5px;
   flex: 1 1 0;
-  min-width: 0;
+  min-width: 90px;
   margin: 0;
   height: 100%;
 }
@@ -136,68 +137,32 @@
   text-align: left;
 }
 
-@media (max-width: 1024px) {
-  .dataBox {
-    width: 250px;
-    min-width: 180px;
-    height: 140px;
-    min-height: 100px;
-    border-radius: 5px;
+@media (max-width: 600px) {
+  .dataRowTitleBox,
+  .dataRowValue {
+    font-size: 14px; 
+    padding: 0 5px 0 5px;
+  }
+
+  .dataRow {
+    min-width: 70px; 
+  }
+
+  .dataBoard {
+    gap: 6px; 
+  }
+  .dataBoxGrid {
+    grid-template-columns: 1fr; 
+    max-width: 100%;
+    padding: 0 20px;
+    gap: 30px;
   }
   .dataTitleBox {
-    font-size: 18px;
-    padding: 10px 12px;
-    border-radius: 5px 5px 0 0;
+    font-size: 22px;
   }
-  .dataBoard {
-    gap: 8px;
-    border-radius: 0 0 5px 5px;
-    padding: 0 6px;
-  }
-  .dataRow {
-    border-radius: 5px;
-  }
-  .dataRowTitleBox {
-    font-size: 14px;
-    padding: 0 6px;
-    border-radius: 5px 0 0 5px;
-  }
-  .dataRowValue {
-    font-size: 16px;
-    padding: 0 8px;
-    border-radius: 0 5px 5px 0;
+
+  .dataBox {
+    margin: 15px 8px 0 8px; 
   }
 }
 
-@media (max-width: 600px) {
-  .dataBox {
-    width: 100%;
-    min-width: 100px;
-    height: 100px;
-    min-height: 60px;
-    border-radius: 5px;
-  }
-  .dataTitleBox {
-    font-size: 14px;
-    padding: 6px 6px;
-    border-radius: 5px 5px 0 0;
-  }
-  .dataBoard {
-    gap: 4px;
-    border-radius: 0 0 5px 5px;
-    padding: 0 2px;
-  }
-  .dataRow {
-    border-radius: 5px;
-  }
-  .dataRowTitleBox {
-    font-size: 10px;
-    padding: 0 2px;
-    border-radius: 5px 0 0 5px;
-  }
-  .dataRowValue {
-    font-size: 12px;
-    padding: 0 4px;
-    border-radius: 0 5px 5px 0;
-  }
-}

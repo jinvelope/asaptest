@@ -23,7 +23,7 @@ a { text-decoration: none; color: inherit; }
 /* Header */
 .home-header {
   display: grid;
-  grid-template-columns: 1fr auto auto; /* brand | nav | auth */
+  grid-template-columns: 1fr auto auto;
   align-items: center;
   gap: 16px;
   margin-bottom: 28px;

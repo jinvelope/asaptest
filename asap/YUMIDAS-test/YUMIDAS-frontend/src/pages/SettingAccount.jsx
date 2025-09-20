@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './SettingAccount.css';
 import Settingbar from '../components/Settingbar';
-import syncIcon from '../icons/lucide/sync.svg';
 
 const SettingAccount = () => {
   const [accounts, setAccounts] = useState([]);
@@ -100,9 +99,6 @@ const SettingAccount = () => {
             </button>
             <button className="accountDelete" onClick={handleAccountDelete}>
               삭제
-            </button>
-            <button className="accountSync" onClick={fetchAccounts}>
-              <img src={syncIcon} alt="sync" className="synoIcon" />
             </button>
           </div>
         </div>

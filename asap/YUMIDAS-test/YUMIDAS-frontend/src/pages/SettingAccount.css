@@ -1,9 +1,10 @@
 .accountCard {
   background: #fff;
-  border-radius: 2px;
-  width:800px;         
-  margin: 45px 10px 0 10vw;
-  padding: 48px 48px 24px 48px; 
+  border-radius: 8px;
+  max-width:800px;
+  width: 100%;         
+  margin: 50px auto;
+  padding: 40px; 
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -52,17 +53,6 @@
   background: #b3b3b3;
 }
 
-.accountActions .accountSync {
-  background: #eee;
-  color: #222;
-  font-size: 20px;
-  padding: 14px 18px;
-}
-.accountActions .accountSync:hover,
-.accountActions .accountSync:active {
-  background: #e0e0e0;
-}
-
 .accountTable {
   width: 100%;
   border-collapse: collapse;
@@ -109,62 +99,86 @@
   background: #ccc;
 }
 
-
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
+  
   .accountCard {
-    width: 95vw;
-    margin: 24px 2vw 0 2vw;
-    padding: 24px 12px 16px 12px;
+    max-width:500px;
+    width: 100%;         
+    margin: 30px auto;
+    padding: 20px; 
   }
   .accountTitle {
-    font-size: 22px;
+    font-size: 28px;             
   }
   .accountActions button {
-    font-size: 14px;
-    padding: 10px 16px;
-  }
-  .accountTable th, .accountTable td {
     font-size: 16px;
-    padding: 10px 6px;
+    padding: 12px 15px;
   }
-  .accountActive, .accountInactive {
+  .accountActions {
+
+    font-size: 8px;
+    padding: 3px;
+  }
+
+  .accountTable th,
+  .accountTable td {
+    font-size: 16px;
+    padding: 12px 8px;
+  }
+
+  .accountActive,
+  .accountInactive {
     font-size: 16px;
   }
-  .accountPagination {
-    font-size: 14px;
+
+  .dot,
+  .dotInactive {
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
   }
 }
 
-@media (max-width: 600px) {
-  .accountCard {
-    width: 100vw;
-    margin: 8px 0 0 0;
-    padding: 8px 2px 8px 2px;
-    border-radius: 0;
-  }
-  .accountHeader {
+@media (max-width: 500px) {
+  .settingbar-row{
+    display:flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    } 
+  .accountCard {
+    padding: 25px;
+    margin: 50px auto;
+    max-width: 330px;
   }
   .accountTitle {
-    font-size: 16px;
+    font-size: 20px;             
   }
   .accountActions button {
-    font-size: 12px;
-    padding: 6px 8px;
-    margin-left: 4px;
+    font-size: 13px;
+    padding: 10px 10px;
+    margin-left: 8px;
   }
-  .accountTable th, .accountTable td {
-    font-size: 12px;
-    padding: 6px 2px;
+  .accountActions {
+
+    font-size: 5px;
+    padding: 3px;
   }
-  .accountActive, .accountInactive {
+
+  .accountTable th,
+  .accountTable td {
+    font-size: 13px;
+    padding: 12px 8px;
+    white-space: nowrap;
+  }
+
+  .accountActive,
+  .accountInactive {
     font-size: 12px;
   }
-  .dot, .dotInactive {
-    width: 10px;
-    height: 10px;
-    margin-right: 4px;
+
+  .dot,
+  .dotInactive {
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
   }
 }

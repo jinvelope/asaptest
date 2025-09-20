@@ -13,19 +13,19 @@ const Settingbar = () => {
       <div className="settingbarTitle">설정</div>
       <ul className="settingbarMenu">
         <li>
-          <Link to="/Setting" className="settingbarMenu-btn">
+          <Link to="/setting" className="settingbarMenu-btn">
             <img src={userRoundPen} alt="프로필" className="settingbarIcon" />프로필</Link>
         </li>
         <li>
-          <Link to="/SettingNetwork" className="settingbarMenu-btn">
+          <Link to="/settingnetwork" className="settingbarMenu-btn">
             <img src={globeIcon} alt="네트워크" className="settingbarIcon" />네트워크</Link>
         </li>
         <li>
-          <Link to="/SettingAccount" className="settingbarMenu-btn">
+          <Link to="/settingaccount" className="settingbarMenu-btn">
             <img src={hardDriveIcon} alt="계정 관리" className="settingbarIcon" />계정 관리</Link>
         </li>
         <li>
-          <Link to="/SettingAdd" className="settingbarMenu-btn">  
+          <Link to="/settingadd" className="settingbarMenu-btn">  
             <img src={vegeAddIcon} alt="작물 추가" className="settingbarIcon" />작물 추가</Link>
         </li>
       </ul>

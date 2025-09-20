@@ -1,10 +1,10 @@
 .addCard {
   background: #fff;
-  border-radius: 2px;
-  width: 800px;
-  height: 590px;
-  margin: 45px 10px 0 10vw;
-  padding: 48px 48px 40px 48px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 40px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -18,19 +18,16 @@
 }
 
 .addTitle {
-  font-size: 30px;
+  font-size: 25px;
   font-weight: 700;
   color: #222;
-  margin-top: -15px;
 }
 
 .addActions {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 10px;
-  margin-top: -5px;
-  margin-bottom: 13px;
-  margin-left: 165px;
 }
 
 .addInput {
@@ -70,12 +67,7 @@
 }
 .addTable {
   width: 60%;
-  border-collapse: collapse;
-  margin-top: 15px;
-  margin-left: auto;
-  margin-right: auto;
-  table-layout: fixed;
-  margin-bottom: -5px;
+  margin: 8px auto;
 }
 
 .addTable th,
@@ -90,7 +82,7 @@
 
 .addTable th:first-child,
 .addTable td:first-child {
-  width: 40px;
+  width: 20px;
 }
 
 
@@ -99,20 +91,17 @@
   width: auto;
 }
 
-.device-key-checker {
-  margin-top: 60px;
-}
-
 .device-key-checker .section-title {
   font-size: 23px;
   font-weight: 600;
-  margin-bottom: 35px;
-  margin-left: 5px;
+  margin-top: 50px;
+  margin-bottom: 40px;
 }
 
 .device-key-checker .input-row,
 .device-key-checker .status-row {
   display: flex;
+  justify-content: center;
   align-items: center;
   margin-bottom: 20px;
 }
@@ -121,9 +110,9 @@
   font-weight: 400;
   width: 180px;
   margin-right: 20px;
-  margin-left: 140px;
-  font-size: 18px;
-
+  font-size: 16px;
+  white-space: nowrap;
+ 
 }
 
 .device-key-checker .input-row input[type="text"] {
@@ -162,4 +151,34 @@ device-key-checker .input-row button:active{
 .device-key-checker .not-registered {
   font-weight: bold;
   font-size: 16px;
+}
+
+@media (max-width: 768px) {
+  .addCard{
+    max-width: 350px;
+    width: 100%;         
+    margin: 50px auto;
+    padding: 25px; 
+  }
+  .addTitle {
+    font-size: 25px;
+  }
+  .addInput {
+    width: 100%;
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+  .addBtn,
+  .deleteBtn {
+    width: 70px;
+    padding: 10px 10px;
+    font-size: 13px;
+  }
+  .device-key-checker .input-row,
+  .device-key-checker .status-row {
+    flex-direction: column;
+    gap:15px;
+  }
+  
+
 }

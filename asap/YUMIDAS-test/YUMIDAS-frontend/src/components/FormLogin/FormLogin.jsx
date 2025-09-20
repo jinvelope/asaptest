@@ -29,28 +29,29 @@ const FormLogin = ({
       return;
     }
 
-	  console.log("email:", email, "password:", password);
+    console.log('email:', email, 'password:', password);
+    // 🔥 실제 로그인 요청
     try {
-      const response = await fetch("http://localhost:5000/api/login", {
-        method: "POST",
+      const response = await fetch('http://localhost:5000/api/login', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
+          'Content-Type': 'application/json',
         },
-        credentials: "include", // 세션 기반 인증에 필수
+        credentials: 'include', // 세션 기반 인증에 필수
         body: JSON.stringify({ email, password }),
       });
 
       const result = await response.json();
 
       if (response.ok && result.success) {
-        alert("로그인 성공!");
-        navigate('/home');
+        alert('로그인 성공!');
+        navigate('/dashboard'); // 예: "/dashboard"
       } else {
         alert(`로그인 실패: ${result.message}`);
       }
     } catch (error) {
-      console.error("로그인 요청 오류:", error);
-      alert("서버와의 연결에 실패했습니다.");
+      console.error('로그인 요청 오류:', error);
+      alert('서버와의 연결에 실패했습니다.');
     }
   };
 
@@ -99,4 +100,3 @@ const FormLogin = ({
 };
 
 export default FormLogin;
-

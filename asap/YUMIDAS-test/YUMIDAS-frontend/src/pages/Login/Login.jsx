@@ -1,6 +1,5 @@
 // src/screens/Screen/index.jsx
 import React from 'react';
-import { Link } from 'react-router-dom';
 import FormLogin from '../../components/FormLogin/FormLogin';
 import './style.css';
 
@@ -23,7 +22,6 @@ const Login = () => {
             text2="비밀번호"
             textPasswordValue="비밀번호를 입력하세요."
             text3="로그인"
-            to="/dashboard"
           />
           </div>
       </div>

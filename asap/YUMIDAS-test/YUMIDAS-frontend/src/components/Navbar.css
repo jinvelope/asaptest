@@ -10,8 +10,8 @@ position: relative;
 padding: 0 40px;
 box-sizing: border-box;
 }
-.logo{
-  color: #ffffff;
+.dashboard-logo{
+color: #ffffff;
 font-family: 'Inter', Helvetica, Arial, sans-serif;
 font-size: 28px;
 font-weight: 50;
@@ -32,39 +32,51 @@ white-space: nowrap;
   white-space: nowrap;
 }
 
-.right-icons {
-  display: flex;
+.hamburger{
+  display: none;
   align-items: center;
   justify-content: flex-end;
-  flex: 1;
-}
-
-.send-button {
   cursor: pointer;
-  width: 40px;
-  height: 40px;
-  margin-left: auto;
-  margin-right: 0;
-  filter: brightness(0) invert(1);
+  background:none;
+  border:none;
+  margin-right: -25px;
+  color:#ffffff;
 }
 
-@media (max-width: 1040px) {
-  .topNavbar {
-    padding: 0 16px;
+.hamburgerbtn {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  color:#ffffff;
+}
+
+@media (max-width: 1024px) {
+  .hamburger {
+    display: block;
   }
-  .logo {
-    font-size: 24px;
+  .hamburgerbtn {
+    width: 28px;
+    height: 28px;
   }
 }
-@media (max-width: 600px) {
-  .topNavbar {
-    flex-direction: column;
-    height: auto;
-    padding: 8px 8px;
-    align-items: flex-start;
-  }
+
+@media (max-width: 768px) {
+  
   .logo {
-    font-size: 18px;
-    margin-bottom: 8px;
+    font-size: 20px;
   }
+  .logo-sub{
+    font-size: 30px;
+  }
+
+  .topNavbar{
+    height: 45px;
+  }
+
+  .hamburgerbtn {
+    width: 22px;
+    height: 22px;
+  }
+
 }

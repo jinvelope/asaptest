@@ -102,47 +102,11 @@
 
 @media (max-width: 1024px) {
   .settingbar {
-    width: 140px;
-    padding: 24px 0 0 0;
-    height: 100vh;
-  }
-  .settingbarTitle {
-    font-size: 18px;
-    margin-left: 16px;
-    margin-bottom: 16px;
-  }
-  .settingbarMenu li, .settingbarMenu-btn {
-    font-size: 16px;
-    padding: 0 16px;
-  }
-}
-
-@media (max-width: 600px) {
-  .settingbar {
-    width: 50px;
-    padding: 8px 0 0 0;
-    min-width: 0;
-    height: 100vh;
-  }
-  .settingbarTitle {
-    font-size: 0;
-    margin-left: 0;
-    margin-bottom: 0;
-  }
-  .settingbarMenu li, .settingbarMenu-btn {
-    font-size: 0;
-    padding: 0;
-    justify-content: center;
-  }
-  .settingbarIcon {
-    width: 16px;
-    height: 16px;
-    min-width: 16px;
+    display:none;
   }
 }
 
 .settings-layout {
   display: flex;
   flex-direction: row;
-  height: 100vh;
 }

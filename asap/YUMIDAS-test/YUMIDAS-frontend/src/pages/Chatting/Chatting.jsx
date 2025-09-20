@@ -1,13 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import ReactMarkdown from 'react-markdown'; // 마크다운 컴포넌트 import
-import Navbar from '../../components/Navbar';
-import Sidebar from '../../components/Sidebar';
+import { useLocation } from 'react-router-dom';
 import './Chatting.css';
 import SendIcon from '../../icons/AiButton.svg';
 
 const Chatting = () => {
-  const navigate = useNavigate();
   const location = useLocation();
   const [message, setMessage] = useState('');
   const [chatHistory, setChatHistory] = useState([]);
@@ -58,10 +54,6 @@ const Chatting = () => {
   };
 
   return (
-    <div className="chat-dashboard">
-      <Navbar />
-      <div className="chat-dashboard-main">
-        <Sidebar />
         <div className="chat-layout">
           <div className="chat-area">
             {chatHistory.map((msg, index) =>
@@ -72,9 +64,7 @@ const Chatting = () => {
               ) : (
                 <div className="AI-message" key={index}>
                   <img className="AI-icon" src={SendIcon} alt="AI" />
-                  <div className="message-bubble ai-bubble">
-                    <ReactMarkdown>{msg.text}</ReactMarkdown>
-                  </div>
+                  <div className="message-bubble ai-bubble">{msg.text}</div>
                 </div>
               )
             )}
@@ -104,8 +94,6 @@ const Chatting = () => {
             />
           </div>
         </div>
-      </div>
-    </div>
   );
 };
 

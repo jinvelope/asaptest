@@ -3,9 +3,12 @@ import useActuatorControl from '../../hooks/useActuatorControl';
 import './Actuator.css';
 
 const Actuator = () => {
-  const [isManual, setIsManual] = React.useState(false); // 초기 자동 모드
+  const [isManual, setIsManual] = React.useState(true);
 
-  const pump = useActuatorControl("pumpactive");
+  const pump = useActuatorControl("pump");
+ // const fan = useActuatorControl("fan");
+ // const windowMotor = useActuatorControl("window-motor");
+
 
   return (
     <div className="actuator">
@@ -30,23 +33,38 @@ const Actuator = () => {
         <div className="pump-text">관수 펌프</div>
         <button
           className={`icon-button ${pump.isOn ? 'on' : 'off'}`}
-          onClick={() => {
-            if (isManual && !pump.loading) {
-              pump.toggleSensor(!pump.isOn);
-            }
-          }}
+          onClick={() => isManual && pump.toggleSensor(!pump.isOn)}
           disabled={!isManual || pump.loading}
         >
-          {pump.loading
-            ? "..."
-            : pump.isOn
-            ? "ON"
-            : "OFF"}
+          {pump.loading ? "..." : pump.isOn ? 'ON' : 'OFF'}
         </button>
       </div>
+
+    { /* <div className="fan">
+
+        <div className="fan-text">냉각팬</div>
+        <button
+          className={`icon-button ${fan.isOn ? 'on' : 'off'}`}
+          onClick={() => isManual && fan.toggleSensor(!fan.isOn)}
+          disabled={!isManual || fan.loading}
+        >
+          {fan.loading ? "..." : fan.isOn ? 'ON' : 'OFF'}
+        </button>
+      </div>
+
+      <div className="window">
+        <div className="window-motor-text">창문 개폐 모터</div>
+        <button
+          className={`icon-button ${windowMotor.isOn ? 'on' : 'off'}`}
+          onClick={() => isManual && windowMotor.toggleSensor(!windowMotor.isOn)}
+          disabled={!isManual || windowMotor.loading}
+        >
+          {windowMotor.loading ? "..." : windowMotor.isOn ? 'ON' : 'OFF'}
+        </button>
+      </div> */}
+
     </div>
   );
 };
 
 export default Actuator;
-

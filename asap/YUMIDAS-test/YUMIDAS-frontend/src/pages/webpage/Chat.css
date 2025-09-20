@@ -1,0 +1,166 @@
+/* === 전역 & 변수 === */
+html,
+body,
+#root {
+  height: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --headerH: 64px; /* 실제 Header 높이 값으로 조정 */
+  --topGap: clamp(12px, 2vh, 24px); /* 헤더 아래 여백 */
+  --bottomGap: clamp(20px, 6vh, 72px); /* 바닥 여백 */
+  --pagePad: clamp(12px, 1.5vw, 16px);
+  --maxW: 1160px;
+}
+
+/* === 전체 레이아웃 === */
+.chat-page {
+  display: flex;
+  align-items: stretch; /* 두 컬럼 동일 높이 */
+  gap: 20px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* === 왼쪽: 상품 영역 === */
+.product-section {
+  flex: 0 0 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: clamp(520px, 62vh, 760px);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #eee;
+  border-radius: 8px;
+  max-height: clamp(320px, 40vh, 520px);
+  overflow: hidden;
+}
+.product-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-info {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  padding: clamp(12px, 1.5vh, 18px) clamp(16px, 1.8vw, 20px);
+}
+
+.product-description {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  text-align: center;
+  padding: clamp(12px, 1.4vh, 16px) clamp(16px, 1.8vw, 20px);
+
+  flex: 1 1 auto; /* 남는 공간 채우기 */
+  min-height: clamp(80px, 12vh, 160px);
+  max-height: none;
+  overflow: auto;
+}
+
+.payment-button {
+  background-color: #4caf50;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+}
+.payment-button:hover {
+  background-color: #45a049;
+}
+
+/* === 오른쪽: 채팅 영역 === */
+.chat-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  min-height: clamp(520px, 62vh, 760px);
+}
+
+/* 채팅 내역 */
+.chat-window {
+  flex: 1 1 auto; /* 남는 공간 차지 */
+  min-height: 0; /* ← 핵심: 필요시 축소 허용 */
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* 입력칸 */
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px; /* 얇은 여백 */
+  border-top: 1px solid #ccc;
+  margin-top: auto; /* ← 핵심: 항상 맨 아래 고정 */
+}
+
+.chat-input input {
+  flex: 1;
+  height: 30px;
+  padding: 3px 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.send-button {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+/* 빈 채팅일 때 위 여백 제거 */
+.chat-window:empty {
+  flex: 0 0 auto;
+  height: 0;
+  min-height: 0;
+  padding: 0;
+  border-bottom: 0;
+}
+
+/* === 반응형 === */
+@media (max-width: 1280px) {
+  .chat-page {
+    flex-direction: column;
+  }
+  .product-section,
+  .chat-section {
+    min-height: clamp(520px, 60vh, 720px);
+  }
+  .product-image {
+    aspect-ratio: 3 / 4;
+  }
+}
+@media (max-width: 1024px) {
+  .product-image {
+    aspect-ratio: 4 / 5;
+  }
+  .chat-input input {
+    height: 28px;
+  }
+}

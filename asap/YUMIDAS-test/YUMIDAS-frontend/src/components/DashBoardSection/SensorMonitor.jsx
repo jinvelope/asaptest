@@ -1,6 +1,6 @@
 import React from 'react';
 import useSensorMonitor from '../../hooks/useSensorMonitor';
-import './SensorMonitor.css'; // 꼭 있어야 적용됨
+import './SensorMonitor.css'; 
 
 
 const SensorMonitor = ({ warningNotification }) => {

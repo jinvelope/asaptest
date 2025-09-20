@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import './PersonalInformation.css';
-import syncIcon from '../icons/lucide/sync.svg';
 import Settingbar from '../components/Settingbar'; // 실제 위치에 따라 경로 조정
 
 const PersonalInformation = () => {
@@ -33,7 +32,7 @@ const PersonalInformation = () => {
     if (!window.confirm("정말 탈퇴하시겠습니까?")) return;
 
     try {
-      const res = await fetch("http://43.201.68.69:5000/api/delete-user", {
+      const res = await fetch("http://localhost:5000/api/delete-user", {
         method: "POST",
         credentials: "include"
       });
@@ -55,18 +54,15 @@ const PersonalInformation = () => {
   return (
     <div className="settingbar-row">
       <Settingbar />
-      <div className="accountCard">
-        <div className="accountHeader">
-          <span className="accountTitle">개인 정보</span>
-          <div className="accountActions">
-            <button className="accountAdd" onClick={handleDelete}>회원 탈퇴</button>
-            <button className="accountSync" onClick={fetchUserInfo}>
-              <img src={syncIcon} alt="sync" className="synoIcon" />
-            </button>
+      <div className="PCard">
+        <div className="PHeader">
+          <span className="Title">개인 정보</span>
+          <div className="pActions">
+            <button className="pAdd" onClick={handleDelete}>회원 탈퇴</button>
           </div>
         </div>
 
-        <table className="accountTable">
+        <table className="pTable">
           <thead>
             <tr>
               <th style={{ width: '5%' }}></th>

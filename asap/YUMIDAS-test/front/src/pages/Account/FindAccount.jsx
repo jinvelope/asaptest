@@ -4,7 +4,7 @@ import "./FindAccount.css";
 
 export default function FindAccount() {
   const navigate = useNavigate();
-  const [tab, setTab] = useState("id"); // "id" | "pw"
+  const [tab, setTab] = useState("id");
 
   // 아이디 찾기
   const [phone, setPhone] = useState("");
@@ -24,7 +24,7 @@ export default function FindAccount() {
     if (!phone.trim()) return setIdErr("전화번호를 입력해주세요.");
     setIdLoading(true);
     try {
-      const res = await fetch("/api/find-id", {
+      const res = await fetch("http://localhost:5000/api/find-id", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone }),
@@ -47,7 +47,7 @@ export default function FindAccount() {
     if (!email.trim()) return setPwErr("이메일을 입력해주세요.");
     setPwLoading(true);
     try {
-      const res = await fetch("/api/reset-password", {
+      const res = await fetch("http://localhost:5000/api/reset-password", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),

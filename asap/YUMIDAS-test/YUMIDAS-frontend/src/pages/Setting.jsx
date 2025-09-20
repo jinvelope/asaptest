@@ -9,12 +9,10 @@ import globeIcon from '../icons/lucide/globe.svg';
 import hardDriveIcon from '../icons/lucide/hardDrive.svg';
 import timerIcon from '../icons/lucide/timer.svg';
 import { io } from 'socket.io-client';
-import { useNavigate } from 'react-router-dom';
 
 const socket = io('http://localhost:5000');
 
 const Setting = () => {
-  const navigate = useNavigate();
   const [email, setEmail] = useState('로딩 중...');
 
   const handleSync = async () => {
@@ -74,15 +72,11 @@ const Setting = () => {
   return (
     <div className="settingbar-row">
       <Settingbar />
-      <div className="container">
+      <div className="setting-container">
         <div className="profileBox">
           <img src={profileIcon} alt="프로필" className="profileIcon" />
           <div className="profileInfo">
             <div className="email">{email}님</div>
-	    <button className="passwordChangeButton" onClick={() => navigate('/ChangePassword')}>
-        비밀번호 변경
-      </button>
-            <div className="mode">관리자 모드입니다</div>
           </div>
         </div>
 
@@ -119,7 +113,7 @@ const Setting = () => {
             <li className="settingMenuRow">
               <button type="button" className="settingMenuInner" disabled>
                 <img src={timerIcon} alt="시간" className="settingMenuIcon" />
-                <span className="settingMenuLabel">시간</span>
+                <span className="settingMenuLabel">작물 추가</span>
               </button>
             </li>
           </ul>

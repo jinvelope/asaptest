@@ -4,10 +4,11 @@
 
 .network-card {
   background: #fff;
-  border-radius: 2px;
-  width: 800px;
-  margin: 45px 10px 0 10vw;
-  padding: 48px 48px 24px 48px;
+  border-radius: 8px;
+  margin: 55px auto;
+  padding: 40px;
+  width:100%;
+  max-width: 700px;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -31,28 +32,27 @@
   display: flex;
   align-items: center;
   gap: 30px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   margin-top: 10px;
-  margin-left: 170px
+  padding-left: 170px;
 }
 
 .wifi {
   height: 50px;
   width: 50px;
-  margin-top: -13px;
+  margin-top: -10px;
   margin-left: 15px;
 }
 
 .wifi-info {
   display: flex;
   flex-direction: column;
-  margin-left: 3px;
+  
 }
 
 .wifi-name {
   font-size: 18px;
-  margin-bottom: 4px;
-  margin-top: -8px;
+  
 }
 .wifi-status{
   font-size: 15px;
@@ -74,8 +74,8 @@
 .info-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 5px;
+  flex-wrap: wrap;
+  gap: 12px;
   padding: 10px 0; 
 }
 
@@ -92,3 +92,57 @@
   flex: 1;
   margin-left: 250px;
 }
+
+
+
+@media (max-width: 768px) {
+  .network-card {
+    padding: 40px;
+    margin: 30px auto;
+    max-width: 350px;
+  }
+  .networkTitle {
+    font-size: 25px;
+  }
+
+  .wifi-section {
+    flex-direction: flex;
+    align-items: flex-start;
+    padding-left: 0;
+    gap: 10px;
+  }
+
+  .wifi {
+    margin-left: 0;
+  }
+
+  .switch {
+    margin-left: 10px;
+  }
+
+  .info-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .user-info-title,
+  .device-info-title {
+    margin-left: 0;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .user-info-value,
+  .device-info-value {
+    margin-left: 0;
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .network-info-title {
+    font-size: 20px;
+    margin-left: 0;
+  }
+}
+
+

@@ -1,23 +1,11 @@
 .weather {
-  box-shadow: none;
+  width: 100%;
   border-radius: 5px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-}
-
-.weather-topic {
-  color:rgb(16, 11, 11);
-  font-family: 'Inter', Helvetica;
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: normal;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+  box-sizing: border-box;
 }
 
 .temp-description-layout {
@@ -83,10 +71,9 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 5px;
-  margin-right: 10px;
-  flex: 1;
   margin-left: 30px;
-
+  margin-right: 30px;
+  margin-top: 10px;
 }
 
 .city-temp-row {
@@ -103,8 +90,9 @@
   align-items: flex-start;
   gap: 12px;
   margin-top: 28px;
-  margin-left: 10px;
+  margin-right: 20px;
 }
+
 .weather-layout {
   display: flex;
   flex-direction: column;
@@ -120,6 +108,9 @@
   display: flex;
   flex-direction: row;
   align-items: flex-start;
+  margin: 0 auto;
+  box-sizing: border-box;
+
 }
 
 .weather-icon {
@@ -128,11 +119,10 @@
 }
 
 .weather-sub-topic {
-  width: 100%;
+  
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 0;
   gap: 5px;
 }
 
@@ -140,9 +130,7 @@
   font-size: 18px;
   font-weight: 500;
   color: #212121;
-  white-space: nowrap;
-  margin-bottom: 3px;
-  width: 100%;
+  margin-bottom: 6px;
   text-align: center;
 }
 
@@ -150,8 +138,6 @@
   font-size: 15px;
   font-weight: 400;
   color: #212121;
-  margin-top: 0;
-  white-space: nowrap;
 }
 
 .weather-grid {
@@ -179,4 +165,32 @@
   flex-direction: row;
   gap: 10px;
   justify-content: center;
+}
+
+@media (max-width: 768px) {
+
+  .weather {
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 10px;
+    box-sizing: border-box;
+
+  }
+
+  .weather-main-row {
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+  }
+
+  .weather-layout-container {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    margin: 0 auto;
+  }
+
+  .weather-layout {
+    width: calc(50% - 6px);  /* 한 줄에 2개씩 */
+    flex: none;
+  }
 }

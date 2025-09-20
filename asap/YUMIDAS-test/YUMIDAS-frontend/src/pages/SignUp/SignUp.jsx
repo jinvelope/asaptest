@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import './style.css';
 import { useNavigate } from 'react-router-dom';
+//import { setLoggedInEmail, setAccountInfo } from '../../utils/storage';
+import { generateUniqueSerialIds } from '../../utils/serialIdGenerator';
 
 const SignUp = () => {
   const [username, setUsername] = useState('');
@@ -21,7 +23,8 @@ const SignUp = () => {
     }
 
     const date = new Date().toISOString().slice(0, 10);
-    const role = '사용자';
+    const role = '관리자';
+    const id = generateUniqueSerialIds([{ email }])[0];
     const active = true;
 	  
     try {
@@ -44,6 +47,8 @@ const SignUp = () => {
 
       if (response.ok && result.success) {
         alert("회원가입 성공!");
+        //setAccountInfo({ email, date, role, id, active });
+        //setLoggedInEmail(email);
 	navigate("/");
       } else {
         alert(`회원가입 실패: ${result.message}`);
@@ -114,5 +119,4 @@ const SignUp = () => {
 };
 
 export default SignUp;
-
 
